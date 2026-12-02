@@ -289,3 +289,11 @@ nav button.on{font-weight:600}
 /* goodbye screen after log out */
 .welcome.bye{background:linear-gradient(135deg,#0f766e,#0b5f58)}
 .welcome.bye .w-tick{animation-duration:.6s}
+
+
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#ffffff;--card:#ffffff;--txt:#111827;--mut:#5b6472;--pri:#0f766e;--deep:#0f766e;--mint:#d7efea;--line:#e5e7eb;color-scheme:light}
+  :root:not([data-theme="light"]) .wm{filter:none}
+}
+:root[data-theme="dark"]{--bg:#ffffff;--card:#ffffff;--txt:#111827;--mut:#5b6472;--pri:#0f766e;--deep:#0f766e;--mint:#d7efea;--line:#e5e7eb;color-scheme:light}
