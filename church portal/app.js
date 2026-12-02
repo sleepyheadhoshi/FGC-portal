@@ -190,7 +190,7 @@ function render() {
       <h2>Newest members</h2>${[...members].sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 3).map(card).join('')}`;
   }
   if (view === 'members') h = `<input id="q" placeholder="Search members by name" value="${esc(q)}"><label>Sort by</label>
-    <select id="sort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="old">Oldest to newest (date joined)</option><option value="young">Youngest to oldest (age)</option></select>
+    <select id="sort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="old">Oldest to newest (date accepted)</option><option value="young">Youngest to oldest (age)</option></select>
     <button class="btn alt" id="word" style="width:100%;margin-top:10px">Export to Word (print)</button><div style="height:12px"></div><div id="list">${listHtml()}</div><button class="btn fab" id="add" aria-label="Add member">+</button>`;
   if (view === 'profile') h = `<div class="card c"><div class="av lg">AD</div><h2>Admin</h2><small style="color:var(--mut)">${esc(ADMIN_EMAIL)}</small></div><button class="btn del" id="logout" style="width:100%">Log out</button>`;
   if (view === 'settings') h = `<div class="card"><h2>Change password</h2><label>Current password</label><input id="cp0" type="password">
@@ -213,12 +213,12 @@ function renderSheet() {
     <label>Full name</label><input id="f_name" value="${esc(m.name)}">
     <div class="row"><div><label>Birthday</label><input type="date" id="f_birthday" value="${m.birthday}"></div><div><label>Gender</label><select id="f_gender"><option>Female</option><option>Male</option></select></div></div>
     <label>Contact number</label><input id="f_phone" type="tel" value="${esc(m.phone)}"><label>Address</label><input id="f_address" value="${esc(m.address)}">
-    <div class="row"><div><label>Date joined</label><input type="date" id="f_joined" value="${m.joined}"></div><div><label>Status</label><select id="f_status"><option>Active</option><option>Inactive</option><option>Visitor</option></select></div></div>
+    <div class="row"><div><label>Date accepted</label><input type="date" id="f_joined" value="${m.joined}"></div><div><label>Status</label><select id="f_status"><option>Active</option><option>Inactive</option><option>Visitor</option></select></div></div>
     <label>Birth certificate (photo)</label><div id="bcp">${bcHtml(m)}</div><input type="file" id="birthcert" accept="image/*">
     <p id="err" style="color:#e11d48;font-size:13px"></p><div class="row"><button class="btn ghost" id="cancel">Cancel</button><button class="btn" id="saveb">Save</button></div>`;
   } else if (sel) { const m = members.find(x => x.id === sel); if (!m) { sel = null; return; }
     c = `<div class="c">${av(m, 'lg')}<h2 style="margin:0">${esc(m.name)}</h2><span class="tag ${m.status}" style="margin:6px 0 10px;display:inline-block">${m.status}</span></div>
-    ${[['Member ID', m.id], ['Birthday', fmt(m.birthday) + ' (' + age(m.birthday) + ' yrs)'], ['Gender', m.gender], ['Contact', m.phone || '—'], ['Address', m.address || '—'], ['Date joined', fmt(m.joined)]]
+    ${[['Member ID', m.id], ['Birthday', fmt(m.birthday) + ' (' + age(m.birthday) + ' yrs)'], ['Gender', m.gender], ['Contact', m.phone || '—'], ['Address', m.address || '—'], ['Date accepted', fmt(m.joined)]]
       .map(r => `<div class="kv"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}
     ${m.birth_cert ? `<div class="kv"><span>Birth certificate</span><b><button class="btn ghost" id="bcview" type="button" style="padding:6px 12px">View</button></b></div>` : ''}
     ${SHOW_DOCS ? `<div class="row" style="margin-top:14px"><button class="btn" id="cert">Certificate</button><button class="btn" id="cov">Covenant</button></div>` : ''}<div class="row" style="margin-top:14px"><button class="btn ghost" id="close">Close</button><button class="btn alt" id="edit">Edit</button><button class="btn del" id="del">${confirmDel ? 'Tap to confirm' : 'Remove'}</button></div>`; }
@@ -237,7 +237,7 @@ function exportWord() {
 <style>@page Section1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1.5cm}div.Section1{page:Section1}
 body{font-family:Calibri,Arial,sans-serif}h1{color:#087E9B}table{border-collapse:collapse;width:100%;font-size:10pt}th{background:#14B8A6;color:#fff;border:1px solid #999;padding:5px;text-align:left}</style></head>
 <body><div class="Section1"><h1>FGC Membership List</h1><p>Printed ${new Date().toLocaleDateString()} · Total members: ${list.length}</p>
-<table><thead><tr><th>ID</th><th>Name</th><th>Birthday</th><th>Age</th><th>Gender</th><th>Contact</th><th>Address</th><th>Date joined</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></body></html>`;
+<table><thead><tr><th>ID</th><th>Name</th><th>Birthday</th><th>Age</th><th>Gender</th><th>Contact</th><th>Address</th><th>Date accepted</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></body></html>`;
   const url = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' }));
   const a = document.createElement('a');
   a.href = url; a.download = 'FGC-Members.doc';
